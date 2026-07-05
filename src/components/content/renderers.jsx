@@ -113,9 +113,16 @@ export function SocialContent({ content, accent }) {
               <div className="font-clean text-[15px] font-bold text-wood-900">{l.platform}</div>
               <div className="truncate font-clean text-[13px] text-wood-800/80">{l.handle}</div>
             </div>
-            <span className="ml-auto font-pixel text-[10px] text-wood-700 transition-transform group-hover:translate-x-1">
-              →
-            </span>
+            <div className="ml-auto flex shrink-0 flex-col items-end gap-1">
+              {l.stat && (
+                <span className="whitespace-nowrap font-clean text-[12px] font-semibold text-wood-800/70">
+                  {l.stat}
+                </span>
+              )}
+              <span className="font-pixel text-[10px] text-wood-700 transition-transform group-hover:translate-x-1">
+                →
+              </span>
+            </div>
           </a>
         ))}
       </div>
