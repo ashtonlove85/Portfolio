@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #070a1c;
+  color: #f5e6c4;
+  font-family: 'VT323', ui-monospace, monospace;
+  -webkit-font-smoothing: none;
+  overflow: hidden;
+}
+
+/* Crisp pixel rendering for any bitmap-ish elements */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Chunky retro focus ring */
+:focus-visible {
+  outline: none;
+}
+.focus-pixel:focus-visible {
+  box-shadow:
+    0 0 0 3px #070a1c,
+    0 0 0 6px #ffd27d;
+}
+
+/* ---------- Retro pixel scrollbar (for popups) ---------- */
+.pixel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #8b5a2b #2c1a0e;
+}
+.pixel-scroll::-webkit-scrollbar {
+  width: 14px;
+}
+.pixel-scroll::-webkit-scrollbar-track {
+  background: #2c1a0e;
+  border-left: 3px solid #4a2f18;
+}
+.pixel-scroll::-webkit-scrollbar-thumb {
+  background: #8b5a2b;
+  border: 3px solid #2c1a0e;
+  box-shadow: inset -2px -2px 0 0 #6b4423, inset 2px 2px 0 0 #a86e39;
+}
+.pixel-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a86e39;
+}
+
+/* Hide horizontal scrollbar chrome on the market rail but keep scroll */
+.market-rail {
+  scrollbar-width: none;
+}
+.market-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pixel-stepped border box using layered outlines */
+.pixel-frame {
+  box-shadow:
+    0 0 0 3px #2c1a0e,
+    0 0 0 6px #6b4423,
+    0 0 0 9px #2c1a0e;
+}
+
+/* Text render tweaks so the bitmap font stays crunchy */
+.font-pixel {
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+}
+
+/* ---------- Pixel volume slider ---------- */
+.vol-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  background: #2c1a0e;
+  border: 2px solid #1c1108;
+  outline: none;
+  cursor: pointer;
+}
+.vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 16px;
+  background: #ffb347;
+  border: 2px solid #1c1108;
+  box-shadow: 0 0 6px #ff8c42;
+  cursor: pointer;
+}
+.vol-slider::-moz-range-thumb {
+  width: 10px;
+  height: 16px;
+  border-radius: 0;
+  background: #ffb347;
+  border: 2px solid #1c1108;
+  box-shadow: 0 0 6px #ff8c42;
+  cursor: pointer;
+}
+.vol-slider::-moz-range-track {
+  height: 8px;
+  background: #2c1a0e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
