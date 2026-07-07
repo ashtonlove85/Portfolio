@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
+import { Analytics } from '@vercel/analytics/react'
 import NightMarket from './components/NightMarket.jsx'
 import SignboardModal from './components/SignboardModal.jsx'
 import MusicPlayer from './components/MusicPlayer.jsx'
@@ -29,6 +30,9 @@ export default function App() {
           <SignboardModal key={activeStall.id} stall={activeStall} onClose={close} />
         )}
       </AnimatePresence>
+
+      {/* Vercel Web Analytics — private visitor metrics in your dashboard */}
+      <Analytics />
     </main>
   )
 }
